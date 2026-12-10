@@ -1,5 +1,9 @@
 import type { Project } from "@/types/project";
 
+import dayliChapter from "@/assets/dayli/chapter.jpg";
+import dayliStart from "@/assets/dayli/start.jpg";
+import dayliToday from "@/assets/dayli/today.jpg";
+import dayliWeek from "@/assets/dayli/week.jpg";
 import nomiCrave from "@/assets/nomi/crave.jpg";
 import nomiResult from "@/assets/nomi/result.jpg";
 import nomiRoom from "@/assets/nomi/room.jpg";
@@ -78,12 +82,38 @@ export const projects = [
       tracking: -0.05,
     },
     summary:
-      "A visual life planner: a calendar for fixed commitments, a checklist for flexible tasks, and Life Chapters for the bigger goals.",
+      "Some things in a week can't move: work, classes, the school run. Dayli puts those first, then finds room for everything else around them.",
+    walkthrough: [
+      {
+        title: "Say it in your own words",
+        text: "Describe your week the way you'd tell a friend. Dayli sorts what's fixed from what can move.",
+        image: dayliStart,
+        alt: "Dayli asking what your life looks like, with a week described in a few sentences.",
+      },
+      {
+        title: "Wake up to a plan",
+        text: "Each morning there's a plan to approve, and the small things you'd otherwise forget.",
+        image: dayliToday,
+        alt: "Today's plan: leave work at four, three flexible tasks, and reminders below.",
+      },
+      {
+        title: "Let things move",
+        text: "Work stays put. The flexible things fit around it, and move on when a day runs out.",
+        image: dayliWeek,
+        alt: "A week at a glance, with fixed hours in colour and the free time left over.",
+      },
+      {
+        title: "Keep the bigger picture",
+        text: "Life Chapters connect this week's tasks to what you're working towards.",
+        image: dayliChapter,
+        alt: "A chapter called The Final Semester, with its goals and weekly rhythm.",
+      },
+    ],
     highlights: [
-      "Started from juggling a full-time job with university.",
-      "Made for the big goals and the small daily reminders, like a school pickup or leaving work early.",
-      "A native app for iPhone and Android, with a website that explains it.",
-      "Building it end to end: frontend, backend, mobile and an AI-guided onboarding.",
+      "It started with me juggling a full-time job and university.",
+      "Dayli makes the plan, and you approve it.",
+      "Big goals and small reminders live in one place, so a thesis deadline and a school pickup end up in the same plan.",
+      "One native app for iPhone and Android that I'm building end to end: design, frontend, backend and an AI-guided setup.",
     ],
     role: "Own product, design and build",
     year: "2026",
