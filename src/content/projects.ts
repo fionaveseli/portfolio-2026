@@ -57,7 +57,7 @@ export const projects = [
         title: "Everyone swipes",
         text: "You see ramen, your friend sees dumplings. Nobody has to give in.",
         image: nomiSwipe,
-        alt: "Nobody has to give in: a ramen dish to say yes or no to, with each friend's craving above it.",
+        alt: "Nobody has to give in: a ramen dish to skip or save, with each friend's craving above it.",
       },
       {
         title: "Same table",
