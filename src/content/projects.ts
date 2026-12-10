@@ -4,6 +4,10 @@ import dayliChapter from "@/assets/dayli/chapter.jpg";
 import dayliStart from "@/assets/dayli/start.jpg";
 import dayliToday from "@/assets/dayli/today.jpg";
 import dayliWeek from "@/assets/dayli/week.jpg";
+import medicalCondition from "@/assets/medical-practice/condition.jpg";
+import medicalHome from "@/assets/medical-practice/home.jpg";
+import medicalProcedure from "@/assets/medical-practice/procedure.jpg";
+import medicalSearch from "@/assets/medical-practice/search.jpg";
 import nomiCrave from "@/assets/nomi/crave.jpg";
 import nomiResult from "@/assets/nomi/result.jpg";
 import nomiRoom from "@/assets/nomi/room.jpg";
@@ -181,9 +185,36 @@ export const projects = [
     },
     summary:
       "An informative website for a spinal surgeon, explaining the surgeries he performs, with fun facts about spinal problems along the way.",
+    walkthrough: [
+      {
+        title: "Start somewhere calm",
+        text: "Conditions or procedures: two clear ways in, for someone who may be worried.",
+        image: medicalHome,
+        alt: "The home page: a short introduction, a consultation button, and links to conditions and procedures.",
+      },
+      {
+        title: "Understand the problem",
+        text: "Every condition gets its own page, from what a disc even is to what can be done about it.",
+        image: medicalCondition,
+        alt: "The herniated discs page, with an overview and an explanation of what a spinal disc is.",
+      },
+      {
+        title: "Find the right surgery",
+        text: "Long medical names are hard to remember, so part of one is enough to find it.",
+        image: medicalSearch,
+        alt: "The procedures page with fusion typed into the search, and the first matching surgery.",
+      },
+      {
+        title: "Know what to expect",
+        text: "Each surgery is explained step by step, before anyone sits down in the surgeon's office.",
+        image: medicalProcedure,
+        alt: "The discectomy page, with a drawing and a description of the surgery.",
+      },
+    ],
     highlights: [
       "I designed it and built the frontend, working on it together with my brother.",
       "Informative pages for each surgery, written to be easy to follow, plus fun facts about common spinal problems.",
+      "These screens are anonymised: the client's details are removed, and the photos and medical images are replaced with drawings.",
     ],
     role: "Design and frontend",
     stack: "Next.js, TailwindCSS",
