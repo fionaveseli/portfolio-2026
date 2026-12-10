@@ -28,13 +28,14 @@ export interface ProjectLink {
 }
 
 /** The frame a walkthrough's screens sit in. */
-export type WalkthroughDevice = "phone" | "laptop";
+/** "slide": a finished landscape picture with its own devices in it, shown without a frame. */
+export type WalkthroughDevice = "phone" | "laptop" | "slide";
 
 /** One screen of a project's walkthrough, with the part of the story it tells. */
 export interface WalkthroughStep {
   readonly title: string;
   readonly text: string;
-  /** A phone screenshot, 390 by 720, or a laptop one, 1024 by 640. */
+  /** A phone screenshot, 390 by 720, or a laptop screen or slide, 1024 by 640 (or twice that). */
   readonly image: StaticImageData;
   /** What the screenshot shows, for screen readers. */
   readonly alt: string;

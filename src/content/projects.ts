@@ -39,24 +39,25 @@ export const projects = [
     },
     summary:
       "You know the group chat. One person wants ramen, one wants dumplings, and nobody wants to be the one who picks. Nomi lets everyone keep their own craving and finds the place that works for all of them.",
+    walkthroughDevice: "slide",
     walkthrough: [
       {
         title: "Start with a craving",
         text: "Most food apps start with a restaurant. Nomi starts with what you feel like eating.",
         image: nomiCrave,
-        alt: "Nomi asking what you're craving, with ramen picked.",
+        alt: "Nomi asking what you're craving, with ramen picked, on pink with craving stickers around the phone.",
       },
       {
         title: "Bring your friends",
         text: "Share a link. They join from their browser, each with a craving of their own.",
         image: nomiRoom,
-        alt: "A waiting room with three friends craving ramen, dumplings and noodles.",
+        alt: "Different cravings. Same table.: a waiting room with three friends craving ramen, dumplings and noodles.",
       },
       {
         title: "Everyone swipes",
         text: "You see ramen, your friend sees dumplings. Nobody has to give in.",
         image: nomiSwipe,
-        alt: "A ramen dish to say yes or no to, with each friend's craving above it.",
+        alt: "Nobody has to give in: a ramen dish to skip or save, with each friend's craving above it.",
       },
       {
         title: "Same table",
