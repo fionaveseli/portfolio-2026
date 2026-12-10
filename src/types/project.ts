@@ -25,6 +25,9 @@ export interface ProjectLink {
   readonly href: `https://${string}`;
 }
 
+/** A playable demo inside a project sheet. */
+export type ProjectDemo = "nomi";
+
 export interface Project {
   /** URL slug and grid tile id: /work/<slug>. */
   readonly slug: string;
@@ -45,4 +48,5 @@ export interface Project {
   /** e.g. "Coming soon" or "In progress"; left out once it's live. */
   readonly status?: string;
   readonly link?: ProjectLink;
+  readonly demo?: ProjectDemo;
 }

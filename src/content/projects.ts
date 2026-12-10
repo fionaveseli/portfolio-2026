@@ -25,12 +25,14 @@ export const projects = [
     highlights: [
       "My own product: the idea, the brand, the design and the code.",
       "Website first, with a landing page that explains Nomi and leads into the app. A store app comes next.",
+      "Crave together: everyone swipes their own craving, and Nomi finds the place that has something for each of you.",
       "Two ways to browse places, swiping or an Explore-style grid, because swiping alone felt too limiting.",
     ],
     role: "Founder, design and build",
     year: "2026",
-    stack: "Next.js, TypeScript, TailwindCSS",
+    stack: "Next.js, TypeScript, TailwindCSS, Supabase",
     status: "Coming soon",
+    demo: "nomi",
   },
   {
     slug: "dayli",
