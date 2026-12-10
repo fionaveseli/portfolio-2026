@@ -27,11 +27,14 @@ export interface ProjectLink {
   readonly href: `https://${string}`;
 }
 
+/** The frame a walkthrough's screens sit in. */
+export type WalkthroughDevice = "phone" | "laptop";
+
 /** One screen of a project's walkthrough, with the part of the story it tells. */
 export interface WalkthroughStep {
   readonly title: string;
   readonly text: string;
-  /** A phone screenshot, 390 by 720. */
+  /** A phone screenshot, 390 by 720, or a laptop one, 1024 by 640. */
   readonly image: StaticImageData;
   /** What the screenshot shows, for screen readers. */
   readonly alt: string;
@@ -49,6 +52,8 @@ export interface Project {
   readonly summary: string;
   /** The project told through its screens. */
   readonly walkthrough?: readonly WalkthroughStep[];
+  /** Which frame the walkthrough uses; a phone unless set. */
+  readonly walkthroughDevice?: WalkthroughDevice;
   /** What I did and what's worth knowing, one point per line. */
   readonly highlights: readonly string[];
   /** My part in it, e.g. "Design and build". */
@@ -58,5 +63,6 @@ export interface Project {
   readonly stack?: string;
   /** e.g. "Coming soon" or "In progress"; left out once it's live. */
   readonly status?: string;
-  readonly link?: ProjectLink;
+  /** Outside links at the bottom of the sheet; the first is the main one. */
+  readonly links?: readonly ProjectLink[];
 }

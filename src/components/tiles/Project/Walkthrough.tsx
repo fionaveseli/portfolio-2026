@@ -5,16 +5,37 @@ import { useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/cn";
-import type { WalkthroughStep } from "@/types/project";
+import type { WalkthroughDevice, WalkthroughStep } from "@/types/project";
 
 /** How long each screen stays while it plays by itself. */
 const STEP_MS = 4000;
 
+/** The frame around the screens, and how it sits next to the story. */
+const frames = {
+  phone: {
+    layout: "sm:grid-cols-[auto_1fr]",
+    device: "mx-auto w-54 rounded-sheet bg-ink p-2",
+    screen: "aspect-[390/720] rounded-tile",
+  },
+  laptop: {
+    layout: "",
+    device: "w-full rounded-card bg-ink p-1.5 pt-4",
+    screen: "aspect-[1024/640] rounded-[4px]",
+  },
+} as const satisfies Record<WalkthroughDevice, Record<string, string>>;
+
 /**
- * A project told through its screens: a phone on one side, the story on the other. It plays
- * by itself until the visitor picks a step.
+ * A project told through its screens: a phone beside the story, or a laptop above it. It
+ * plays by itself until the visitor picks a step.
  */
-export function Walkthrough({ steps }: { steps: readonly WalkthroughStep[] }) {
+export function Walkthrough({
+  steps,
+  device = "phone",
+}: {
+  steps: readonly WalkthroughStep[];
+  device?: WalkthroughDevice | undefined;
+}) {
+  const frame = frames[device];
   const reduceMotion = useReducedMotion() === true;
   const [active, setActive] = useState(0);
   const [picked, setPicked] = useState(false);
@@ -35,9 +56,9 @@ export function Walkthrough({ steps }: { steps: readonly WalkthroughStep[] }) {
   };
 
   return (
-    <div className="grid items-center gap-5 rounded-panel bg-sheet-well p-5 sm:grid-cols-[auto_1fr]">
-      <div className="mx-auto w-54 rounded-sheet bg-ink p-2">
-        <div className="relative aspect-[390/720] overflow-hidden rounded-tile">
+    <div className={cn("grid items-center gap-5 rounded-panel bg-sheet-well p-5", frame.layout)}>
+      <div className={frame.device}>
+        <div className={cn("relative overflow-hidden", frame.screen)}>
           {steps.map((step, index) => (
             <Image
               key={step.title}
@@ -55,7 +76,7 @@ export function Walkthrough({ steps }: { steps: readonly WalkthroughStep[] }) {
         </div>
       </div>
 
-      <ol className="flex flex-col gap-1">
+      <ol className={cn("flex flex-col gap-1", device === "laptop" && "sm:grid sm:grid-cols-2")}>
         {steps.map((step, index) => (
           <li key={step.title}>
             <button

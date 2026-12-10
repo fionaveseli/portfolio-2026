@@ -12,6 +12,10 @@ import nomiCrave from "@/assets/nomi/crave.jpg";
 import nomiResult from "@/assets/nomi/result.jpg";
 import nomiRoom from "@/assets/nomi/room.jpg";
 import nomiSwipe from "@/assets/nomi/swipe.jpg";
+import sasaBracket from "@/assets/sasa/bracket.jpg";
+import sasaDashboard from "@/assets/sasa/dashboard.jpg";
+import sasaHome from "@/assets/sasa/home.jpg";
+import sasaTournaments from "@/assets/sasa/tournaments.jpg";
 
 /**
  * Every project, in numbering order: the first is "01". Adding one here adds its tile
@@ -163,13 +167,43 @@ export const projects = [
       tracking: -0.06,
     },
     summary: "A platform for running board game tournaments, built as a university project.",
+    walkthroughDevice: "laptop",
+    walkthrough: [
+      {
+        title: "Open the doors",
+        text: "Universities join, students sign up with their university email, and the season starts.",
+        image: sasaHome,
+        alt: "The Sasa home page: Unite. Compete. Conquer., with a preview of the dashboard below.",
+      },
+      {
+        title: "Your season at a glance",
+        text: "Your next match, your win rate, your team and the current bracket, all on one screen.",
+        image: sasaDashboard,
+        alt: "The dashboard: the next match, a performance chart at 25%, the bracket and the team RIT Tigers.",
+      },
+      {
+        title: "Run the tournaments",
+        text: "Create a tournament, then follow it from upcoming to finished.",
+        image: sasaTournaments,
+        alt: "A table of tournaments with their dates, status and the number of teams taking part.",
+      },
+      {
+        title: "Follow the bracket",
+        text: "Teams move up round by round until one is left.",
+        image: sasaBracket,
+        alt: "The RIT Spring 2025 bracket, with RIT Tigers and Cipher in the final.",
+      },
+    ],
     highlights: [
       "Built the app and its logic from a design I was given.",
       "Full stack: a Next.js frontend with a Node.js backend.",
     ],
     role: "Development",
     stack: "Next.js, TypeScript, Zustand, TailwindCSS, Node.js",
-    link: { label: "View on GitHub", href: "https://github.com/fionaveseli/sasa" },
+    links: [
+      { label: "Live preview", href: "https://sasa-sooty.vercel.app" },
+      { label: "View on GitHub", href: "https://github.com/fionaveseli/sasa" },
+    ],
   },
   {
     slug: "medical-practice",
