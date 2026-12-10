@@ -12,6 +12,10 @@ import nomiCrave from "@/assets/nomi/crave.jpg";
 import nomiResult from "@/assets/nomi/result.jpg";
 import nomiRoom from "@/assets/nomi/room.jpg";
 import nomiSwipe from "@/assets/nomi/swipe.jpg";
+import sasaBracket from "@/assets/sasa/bracket.jpg";
+import sasaDashboard from "@/assets/sasa/dashboard.jpg";
+import sasaHome from "@/assets/sasa/home.jpg";
+import sasaTournaments from "@/assets/sasa/tournaments.jpg";
 
 /**
  * Every project, in numbering order: the first is "01". Adding one here adds its tile
@@ -153,23 +157,53 @@ export const projects = [
     slug: "sasa",
     title: "Sasa",
     kind: "Full-stack app",
-    tone: { bg: "#6D28D9", fg: "#FFFFFF" },
+    tone: { bg: "#4F1787", fg: "#BAFF26" },
     wordmark: {
-      text: "Sasa",
-      family: "mono",
-      weight: 500,
-      size: 34,
-      leading: 0.9,
-      tracking: -0.06,
+      text: "sasa",
+      family: "grotesque",
+      weight: 600,
+      size: 36,
+      leading: 0.85,
+      tracking: -0.05,
     },
     summary: "A platform for running board game tournaments, built as a university project.",
+    walkthroughDevice: "laptop",
+    walkthrough: [
+      {
+        title: "Unite. Compete. Conquer.",
+        text: "A home for university board game tournaments, from sign-up to the final.",
+        image: sasaHome,
+        alt: "The Sasa logo and tagline in lime on purple, next to four illustrated game boards.",
+      },
+      {
+        title: "Your season at a glance",
+        text: "Your next match, your win rate, your team and the current bracket, all on one screen.",
+        image: sasaDashboard,
+        alt: "The dashboard: wins, matches and tournaments, the next match, a 25% win rate and the bracket.",
+      },
+      {
+        title: "Run the tournaments",
+        text: "Create a tournament, fill it with teams, and follow it from upcoming to finished.",
+        image: sasaTournaments,
+        alt: "The tournaments table with dates and status, and a stack of team cards beside it.",
+      },
+      {
+        title: "Follow the bracket",
+        text: "Teams move up round by round until one is left.",
+        image: sasaBracket,
+        alt: "The tournament bracket on lime, with RIT Tigers and Cipher in the final.",
+      },
+    ],
     highlights: [
       "Built the app and its logic from a design I was given.",
       "Full stack: a Next.js frontend with a Node.js backend.",
     ],
     role: "Development",
     stack: "Next.js, TypeScript, Zustand, TailwindCSS, Node.js",
-    link: { label: "View on GitHub", href: "https://github.com/fionaveseli/sasa" },
+    links: [
+      { label: "Live preview", href: "https://sasa-sooty.vercel.app" },
+      { label: "View on GitHub", href: "https://github.com/fionaveseli/sasa" },
+    ],
   },
   {
     slug: "medical-practice",

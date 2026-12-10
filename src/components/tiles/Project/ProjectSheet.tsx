@@ -38,7 +38,9 @@ export function ProjectSheet({ project, onClose, getOrigin }: ProjectSheetProps)
       />
       <SheetBody>
         <p className="text-lead">{project.summary}</p>
-        {project.walkthrough && <Walkthrough steps={project.walkthrough} />}
+        {project.walkthrough && (
+          <Walkthrough steps={project.walkthrough} device={project.walkthroughDevice} />
+        )}
         <ul className="flex flex-col gap-2 text-small text-sheet-muted">
           {project.highlights.map((highlight) => (
             <li key={highlight} className="flex gap-2.5">
@@ -58,11 +60,17 @@ export function ProjectSheet({ project, onClose, getOrigin }: ProjectSheetProps)
           ))}
         </InfoList>
         <div className="flex flex-wrap gap-2">
-          {project.link && (
-            <Pill variant="ink" href={project.link.href} target="_blank" rel="noreferrer">
-              {project.link.label}
+          {project.links?.map((link, index) => (
+            <Pill
+              key={link.href}
+              variant={index === 0 ? "ink" : "sheet"}
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {link.label}
             </Pill>
-          )}
+          ))}
           <SheetClose>{projectSheet.close}</SheetClose>
         </div>
       </SheetBody>
