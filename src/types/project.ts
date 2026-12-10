@@ -1,3 +1,5 @@
+import type { StaticImageData } from "next/image";
+
 import type { Tone } from "@/types/ui";
 
 /** Font family a project's name is set in on its tile. */
@@ -25,6 +27,16 @@ export interface ProjectLink {
   readonly href: `https://${string}`;
 }
 
+/** One screen of a project's walkthrough, with the part of the story it tells. */
+export interface WalkthroughStep {
+  readonly title: string;
+  readonly text: string;
+  /** A phone screenshot, 390 by 720. */
+  readonly image: StaticImageData;
+  /** What the screenshot shows, for screen readers. */
+  readonly alt: string;
+}
+
 export interface Project {
   /** URL slug and grid tile id: /work/<slug>. */
   readonly slug: string;
@@ -35,6 +47,8 @@ export interface Project {
   readonly wordmark: Wordmark;
   /** First paragraph of the project sheet: what it is, in a sentence or two. */
   readonly summary: string;
+  /** The project told through its screens. */
+  readonly walkthrough?: readonly WalkthroughStep[];
   /** What I did and what's worth knowing, one point per line. */
   readonly highlights: readonly string[];
   /** My part in it, e.g. "Design and build". */

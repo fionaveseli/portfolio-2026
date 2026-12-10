@@ -1,5 +1,10 @@
 import type { Project } from "@/types/project";
 
+import nomiCrave from "@/assets/nomi/crave.jpg";
+import nomiResult from "@/assets/nomi/result.jpg";
+import nomiRoom from "@/assets/nomi/room.jpg";
+import nomiSwipe from "@/assets/nomi/swipe.jpg";
+
 /**
  * Every project, in numbering order: the first is "01". Adding one here adds its tile
  * to the grid (at the end, unless src/content/grid.ts places it) and its page.
@@ -21,15 +26,42 @@ export const projects = [
       tracking: -0.06,
     },
     summary:
-      "Different cravings, same table. A food app for finding somewhere to eat when everyone wants something different. Launching in Amsterdam, as a website first.",
+      "You know the group chat. One person wants ramen, one wants dumplings, and nobody wants to be the one who picks. Nomi lets everyone keep their own craving and finds the place that works for all of them.",
+    walkthrough: [
+      {
+        title: "Start with a craving",
+        text: "Most food apps start with a restaurant. Nomi starts with what you feel like eating.",
+        image: nomiCrave,
+        alt: "Nomi asking what you're craving, with ramen picked.",
+      },
+      {
+        title: "Bring your friends",
+        text: "Share a link. They join from their browser, each with a craving of their own.",
+        image: nomiRoom,
+        alt: "A waiting room with three friends craving ramen, dumplings and noodles.",
+      },
+      {
+        title: "Everyone swipes",
+        text: "You see ramen, your friend sees dumplings. Nobody has to give in.",
+        image: nomiSwipe,
+        alt: "A ramen dish to say yes or no to, with each friend's craving above it.",
+      },
+      {
+        title: "Same table",
+        text: "Nomi lands on a place where each of you said yes to something.",
+        image: nomiResult,
+        alt: "Everyone's in: Noodle Almanac, with a dish for each of the three friends.",
+      },
+    ],
     highlights: [
       "My own product: the idea, the brand, the design and the code.",
-      "Website first, with a landing page that explains Nomi and leads into the app. A store app comes next.",
-      "Two ways to browse places, swiping or an Explore-style grid, because swiping alone felt too limiting.",
+      "People agree on a place, not a dish. It's a small rule, but it means a vegetarian and a meat eater can still end up at the same table.",
+      "Guests join with just a name, because nobody wants to make an account to say what they'd like for dinner.",
+      "Not everyone likes swiping, so your own results come as a grid too.",
     ],
     role: "Founder, design and build",
     year: "2026",
-    stack: "Next.js, TypeScript, TailwindCSS",
+    stack: "Next.js, TypeScript, TailwindCSS, Supabase",
     status: "Coming soon",
   },
   {

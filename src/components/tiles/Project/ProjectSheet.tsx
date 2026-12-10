@@ -7,6 +7,8 @@ import { projectNumber, projects } from "@/content/projects";
 import { projectSheet } from "@/content/tiles";
 import type { Project } from "@/types/project";
 
+import { Walkthrough } from "./Walkthrough";
+
 export interface ProjectSheetProps {
   project: Project;
   /** Called once the close animation has finished; the parent then unmounts the sheet. */
@@ -36,6 +38,7 @@ export function ProjectSheet({ project, onClose, getOrigin }: ProjectSheetProps)
       />
       <SheetBody>
         <p className="text-lead">{project.summary}</p>
+        {project.walkthrough && <Walkthrough steps={project.walkthrough} />}
         <ul className="flex flex-col gap-2 text-small text-sheet-muted">
           {project.highlights.map((highlight) => (
             <li key={highlight} className="flex gap-2.5">
