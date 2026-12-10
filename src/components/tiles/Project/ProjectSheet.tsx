@@ -1,19 +1,13 @@
 "use client";
 
-import type { ComponentType } from "react";
-
 import { InfoList, InfoRow } from "@/components/ui/InfoRow";
 import { Pill } from "@/components/ui/Pill";
 import { Sheet, SheetBody, SheetClose, SheetHeader } from "@/components/ui/Sheet";
 import { projectNumber, projects } from "@/content/projects";
 import { projectSheet } from "@/content/tiles";
-import type { Project, ProjectDemo } from "@/types/project";
+import type { Project } from "@/types/project";
 
-import { NomiDemo } from "./demos/NomiDemo";
-
-const demos: Record<ProjectDemo, ComponentType> = {
-  nomi: NomiDemo,
-};
+import { Walkthrough } from "./Walkthrough";
 
 export interface ProjectSheetProps {
   project: Project;
@@ -35,8 +29,6 @@ export function ProjectSheet({ project, onClose, getOrigin }: ProjectSheetProps)
     (row): row is { label: string; value: string } => row.value !== undefined,
   );
 
-  const Demo = project.demo && demos[project.demo];
-
   return (
     <Sheet label={project.title} tone={project.tone} onClose={onClose} getOrigin={getOrigin}>
       <SheetHeader
@@ -46,7 +38,7 @@ export function ProjectSheet({ project, onClose, getOrigin }: ProjectSheetProps)
       />
       <SheetBody>
         <p className="text-lead">{project.summary}</p>
-        {Demo && <Demo />}
+        {project.walkthrough && <Walkthrough steps={project.walkthrough} />}
         <ul className="flex flex-col gap-2 text-small text-sheet-muted">
           {project.highlights.map((highlight) => (
             <li key={highlight} className="flex gap-2.5">
