@@ -22,6 +22,11 @@ const frames = {
     device: "w-full rounded-card bg-ink p-1.5 pt-4",
     screen: "aspect-[1024/640] rounded-[4px]",
   },
+  slide: {
+    layout: "",
+    device: "w-full",
+    screen: "aspect-[1024/640] rounded-card",
+  },
 } as const satisfies Record<WalkthroughDevice, Record<string, string>>;
 
 /**
@@ -76,7 +81,7 @@ export function Walkthrough({
         </div>
       </div>
 
-      <ol className={cn("flex flex-col gap-1", device === "laptop" && "sm:grid sm:grid-cols-2")}>
+      <ol className={cn("flex flex-col gap-1", device !== "phone" && "sm:grid sm:grid-cols-2")}>
         {steps.map((step, index) => (
           <li key={step.title}>
             <button
