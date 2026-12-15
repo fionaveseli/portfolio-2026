@@ -14,6 +14,7 @@ import { MapTile } from "./Map/MapTile";
 import { ProjectTile } from "./Project/ProjectTile";
 import { StackTile } from "./Stack/StackTile";
 import { TerminalTile } from "./Terminal/TerminalTile";
+import { ToptalTile } from "./Toptal/ToptalTile";
 
 /** Tiles that aren't projects, by grid id. */
 const fixedTiles: Readonly<Record<string, () => ReactNode>> = {
@@ -28,6 +29,7 @@ const fixedTiles: Readonly<Record<string, () => ReactNode>> = {
   map: () => <MapTile />,
   stack: () => <StackTile />,
   terminal: () => <TerminalTile />,
+  toptal: () => <ToptalTile />,
 };
 
 /** The tile for a grid id: a project's slug, or one of the fixed tiles. */
