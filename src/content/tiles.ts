@@ -102,6 +102,11 @@ export const lights = {
   switchLabel: "Dark mode",
 } as const;
 
+export const toptal = {
+  label: "Toptal",
+  cursor: "Hire me",
+} as const;
+
 export const contact = {
   label: "Contact",
   headingLead: "Let's work ",
