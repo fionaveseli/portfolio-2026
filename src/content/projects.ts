@@ -197,10 +197,10 @@ export const projects = [
     ],
     highlights: [
       "Built the app and its logic from a design I was given.",
-      "Full stack: a Next.js frontend with a Node.js backend.",
+      "Frontend in Next.js, built against a REST API contract, with a demo mode that runs the whole app in the browser.",
     ],
     role: "Development",
-    stack: "Next.js, TypeScript, Zustand, TailwindCSS, Node.js",
+    stack: "Next.js, TypeScript, TailwindCSS, Radix UI",
     links: [
       { label: "Live preview", href: "https://sasa-sooty.vercel.app" },
       { label: "View on GitHub", href: "https://github.com/fionaveseli/sasa" },
