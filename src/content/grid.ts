@@ -23,15 +23,14 @@ const tiles = [
   { id: "nomi", span: 1, category: "work" },
   { id: "dayli", span: 1, category: "work" },
   { id: "blue-bamboo", span: 1, category: "work" },
-  { id: "terminal", span: 1, category: "about" },
+  { id: "toptal", span: 1, category: "about" },
   { id: "kira", span: 2, category: "play" },
-  { id: "map", span: 1, category: "about" },
+  { id: "terminal", span: 1, category: "about" },
   { id: "education", span: 1, category: "about" },
   { id: "sasa", span: 1, category: "work" },
   { id: "medical-practice", span: 1, category: "work" },
   { id: "contributions", span: 1, category: "play" },
   { id: "lights", span: 1, category: "play" },
-  { id: "toptal", span: 1, category: "about" },
   { id: "contact", span: 4, category: "about" },
 ] as const satisfies readonly GridItem[];
 
